@@ -1,9 +1,3 @@
-"""
-tela_historico.py - CAMADA DE APRESENTACAO (GUI)
-==================================================
-Tela de consulta das vendas ja persistidas (historico), em Tkinter.
-Somente leitura: recupera as vendas via VendaDAO e exibe os detalhes.
-"""
 
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -31,7 +25,6 @@ class TelaHistorico:
         conteudo = ttk.Frame(frame)
         conteudo.pack(expand=True, fill="both", pady=(12, 0))
 
-        # ---- lista de vendas (esquerda) ----
         esquerda = ttk.LabelFrame(conteudo, text="Vendas", padding=8)
         esquerda.pack(side="left", fill="y")
 
@@ -39,7 +32,6 @@ class TelaHistorico:
         self.__lst_vendas.pack(expand=True, fill="both")
         self.__lst_vendas.bind("<<ListboxSelect>>", self.__exibir_detalhes)
 
-        # ---- detalhes da venda (direita) ----
         direita = ttk.LabelFrame(conteudo, text="Detalhes", padding=8)
         direita.pack(side="left", expand=True, fill="both", padx=(10, 0))
 
