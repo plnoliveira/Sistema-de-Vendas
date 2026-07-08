@@ -1,11 +1,3 @@
-"""
-tela_produtos.py - CAMADA DE APRESENTACAO (GUI)
-=================================================
-Tela de cadastro/gerenciamento de produtos (CRUD) em Tkinter.
-Usa as classes de negocio somente por meio de sua interface publica
-e delega toda gravacao/leitura ao ProdutoDAO.
-"""
-
 import tkinter as tk
 from tkinter import ttk, messagebox
 
