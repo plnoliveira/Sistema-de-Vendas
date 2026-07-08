@@ -1,10 +1,3 @@
-"""
-tela_venda.py - CAMADA DE APRESENTACAO (GUI)
-==============================================
-Tela de registro de uma nova venda em Tkinter.
-Monta os objetos de negocio (Venda, ItemVenda) apenas por meio de
-sua interface publica e delega a gravacao ao VendaDAO.
-"""
 
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -25,7 +18,6 @@ class TelaVenda:
 
         self.__montar_widgets()
 
-    # ------------------------------------------------ construcao da tela
     def __montar_widgets(self):
         frame = ttk.Frame(self.__janela, padding=15)
         frame.pack(expand=True, fill="both")
@@ -33,7 +25,6 @@ class TelaVenda:
         ttk.Label(frame, text=f"VENDA N. {self.__venda.numero}",
                   font=("Segoe UI", 14, "bold")).pack()
 
-        # ---- selecao de produto ----
         form = ttk.LabelFrame(frame, text="Adicionar Item", padding=10)
         form.pack(fill="x", pady=(10, 0))
 
@@ -54,7 +45,6 @@ class TelaVenda:
         ttk.Button(botoes, text="Remover Item Selecionado",
                    command=self.__remover_item).pack(side="left", padx=4)
 
-        # ---- itens da venda ----
         colunas = ("produto", "qtd", "unitario", "subtotal")
         self.__tree = ttk.Treeview(frame, columns=colunas, show="headings",
                                    height=8)
@@ -68,7 +58,6 @@ class TelaVenda:
             self.__tree.column(col, width=largura, anchor=anchor)
         self.__tree.pack(expand=True, fill="both", pady=(12, 0))
 
-        # ---- total e finalizacao ----
         rodape = ttk.Frame(frame)
         rodape.pack(fill="x", pady=(10, 0))
         self.__lbl_total = ttk.Label(rodape, text="TOTAL: R$ 0.00",
@@ -79,7 +68,6 @@ class TelaVenda:
         ttk.Button(rodape, text="Finalizar Venda",
                    command=self.__finalizar).pack(side="right", padx=4)
 
-    # ------------------------------------------------ utilitarios
     def __carregar_produtos(self):
         self.__produtos = sorted(self.__produto_dao.get_all(),
                                  key=lambda p: p.codigo)
@@ -98,7 +86,6 @@ class TelaVenda:
         self.__lbl_total.config(
             text=f"TOTAL: R$ {self.__venda.calcular_total():.2f}")
 
-    # ------------------------------------------------ acoes
     def __adicionar_item(self):
         try:
             indice = self.__cmb_produto.current()
